@@ -1,0 +1,183 @@
+/* Richie's Page — shared styles */
+
+:root {
+  --ink: #2b2b28;
+  --muted: #6b6b64;
+  --rule: #ddd8cd;
+  --paper: #fbfaf7;
+  --link: #4a4a44;
+  --footer-bg: #f1efe8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Calibri, "Segoe UI", Candara, "Trebuchet MS", sans-serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Site header / navigation */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  padding: 40px 0 24px;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 20pt;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+.site-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav.poem-menu {
+  text-align: right;
+}
+
+nav.poem-menu ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+nav.poem-menu li {
+  margin: 0 0 6px;
+}
+
+nav.poem-menu a {
+  font-size: 12pt;
+}
+
+/* Landing page content */
+
+.intro {
+  padding: 48px 0;
+}
+
+.intro h2 {
+  font-weight: normal;
+  font-size: 14pt;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.bio p {
+  margin: 0 0 16px;
+}
+
+.note {
+  font-size: 10.5pt;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Poem page */
+
+.poem-page {
+  padding: 48px 0;
+}
+
+.poem-page .poem-title {
+  font-size: 18pt;
+  font-weight: normal;
+  margin: 0 0 4px;
+}
+
+.poem-page .poem-author {
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+.poem-text {
+  white-space: pre-line;
+  margin-bottom: 40px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+/* Footer, structured after the reference site, restyled to match
+   the calm/neutral palette used throughout Richie's Page. */
+
+.site-footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--rule);
+  padding: 24px 0;
+  margin-top: auto;
+}
+
+.site-footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  margin: 0;
+  font-size: 10.5pt;
+  color: var(--muted);
+}
+
+.footer-left a {
+  color: var(--muted);
+}
+
+.footer-right {
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.footer-right img {
+  height: 40px;
+  width: auto;
+}
