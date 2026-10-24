@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wisdom To Be Foolish — A Writer's Block</title>
+  <meta property="og:title" content="The Wisdom To Be Foolish — A Writer's Block">
+  <meta property="og:description" content="Poetry by Richie. Raw, unfiltered writing from the heart.">
+  <meta property="og:image" content="https://a-writers-block.github.io/Writing/LD-Writing_coffee_shop_No4.png">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- MENU OVERLAY -->
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+  <!-- SLIDE-OUT MENU -->
+  <nav class="menu-panel" id="menuPanel">
+    <div class="menu-header">
+      <span class="menu-header-title">Menu</span>
+      <button class="menu-close" onclick="closeMenu()" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="menu-nav">
+      <li><a href="man-of-the-house.html"><span class="menu-chapter">Chapter 1</span>Man of the House</a></li>
+      <li><a href="when-in-hell-you-need-a-friend.html"><span class="menu-chapter">Chapter 2</span>When in Hell, you need a friend</a></li>
+      <li><a href="isaiah.html"><span class="menu-chapter">Chapter 3</span>Isaiah</a></li>
+      <li><a href="the-wisdom-to-be-foolish.html" class="active"><span class="menu-chapter">Chapter 4</span>The Wisdom To Be Foolish</a></li>
+      <li><a href="the-poem.html"><span class="menu-chapter">Chapter 5</span>The Poem</a></li>
+      <li><a href="money-spider.html"><span class="menu-chapter">Chapter 6</span>Money Spider</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="contact.html">Contact Me</a></li>
+      <li><a href="ebook-demo.html">eBook</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+        <span class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        Menu
+      </button>
+      <a href="index.html" class="site-title">A Writer's Block</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="poem-header">
+      <h2 class="chapter-heading">Chapter 4: The Wisdom To Be Foolish</h2>
+    </div>
+
+    <div class="poem-body doc">
+      <div class="doc-blank"></div>
+      <div class="doc-blank"></div>
+      <div class="doc-blank"></div>
+      <div class="doc-p tight">Study with the pen you was given</div>
+      <div class="doc-p tight">question with your Sharpe tongue</div>
+      <div class="doc-p tight">listen with both your ears</div>
+      <div class="doc-p tight">reflect in your heart</div>
+      <div class="doc-p tight">command respect with your softly spoken voice</div>
+      <div class="doc-p tight">and speak words of wisdom and truth that you now know</div>
+      <div class="doc-p tight">and trust in God as I trust in you</div>
+      <div class="doc-blank"></div>
+      <div class="doc-p tight">and after all is said and done</div>
+      <div class="doc-p tight">you can have the weekend off to be as stupid and childish as you so desire</div>
+      <div class="doc-p tight">and I will love you all the same</div>
+      <div class="doc-p tight">Amen</div>
+      <div class="doc-blank"></div>
+      <div class="doc-blank"></div>
+      <div class="doc-blank"></div>
+      <div class="doc-blank"></div>
+      <div class="doc-p tight"><em>October, 2026</em></div>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-links">
+      <span class="share-label">Share this:</span>
+      <a href="javascript:void(0)" onclick="sharePoem()" class="share-btn">Share →</a>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 A Writer's Block | All Rights Reserved | <a href="terms-of-use.html">Terms of Use</a> | <a href="contact.html" class="footer-contact">Contact Me</a></span>
+      <span class="footer-logo">
+        <img src="AvId_Digital_Small.png" alt="Avid Digital">
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    function openMenu() {
+      document.getElementById('menuOverlay').classList.add('open');
+      document.getElementById('menuPanel').classList.add('open');
+    }
+    function closeMenu() {
+      document.getElementById('menuOverlay').classList.remove('open');
+      document.getElementById('menuPanel').classList.remove('open');
+    }
+    function sharePoem() {
+      if (navigator.share) {
+        navigator.share({ title: 'The Wisdom To Be Foolish — A Writer\'s Block', url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Link copied to clipboard!');
+      }
+    }
+  </script>
+</body>
+</html>

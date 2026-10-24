@@ -2,3 +2,11 @@
 Claude Build Spec.docx
 Do Not Go Gentle into That Good Night.txt
 If—.txt
+
+# Private documents, screenshots and source photos — never publish
+Other Docs/
+
+# Download bundles and Word drafts (the site is built from Code/)
+*.zip
+*.docx
+!poems/*.docx
