@@ -385,7 +385,16 @@
       sections.forEach(function(section, i) {
         if (i) page.classList.remove('active');
         startPage(section);
+        var firstPage = page;
         Array.prototype.forEach.call(section.children, function(child) { place(child.cloneNode(true), section); });
+        // Don't leave a chapter's closing date alone on a page: bring the line before it along
+        var content = Array.prototype.filter.call(page.children, function(c) { return c !== pageNum && !isBlank(c); });
+        var prev = page.previousElementSibling;
+        if (page !== firstPage && content.length === 1 && prev) {
+          var last = prev.lastElementChild.previousElementSibling; // skip the page number
+          while (last && isBlank(last)) { var b = last.previousElementSibling; last.remove(); last = b; }
+          if (last && prev.children.length > 2) page.insertBefore(last, page.firstChild);
+        }
       });
       totalPages = pageCount;
       currentPage = Math.max(1, Math.min(totalPages, Math.round(wasOn / before * totalPages) || 1));

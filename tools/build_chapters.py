@@ -153,3 +153,73 @@ s, k = re.subn(r"(<!-- CHAPTERS:START -->\n).*?( *<!-- CHAPTERS:END -->)",
 assert k == 1, "chapter markers missing in ebook-demo.html"
 book.write_text(s, encoding="utf-8")
 print("ebook chapters", len(sections))
+
+# ---- Downloadable PDF: the same book printed to A5 by headless Chrome/Edge ----
+import os, shutil, subprocess, tempfile
+
+front = re.findall(r'<section class="book-section" data-nonum>\n(.*?)\n *</section>', s, re.S)
+assert len(front) == 3, "expected title page, foreword and contents in ebook-demo.html"
+contents = "".join(f"<p>{h}</p>" for _, _, h, _ in CHAPTERS)
+front[2] = front[2].replace('<div class="contents-list"></div>', f'<div class="contents-list">{contents}</div>')
+print_html = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>A Writer's Block</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @page {{ size: A5; margin: 20mm 16mm 18mm 20mm;
+          @bottom-center {{ content: counter(page); font: 8pt Lora, Georgia, serif; color: #999; }} }}
+  @page front {{ @bottom-center {{ content: none; }} }}
+  body {{ margin: 0; font-family: Lora, Georgia, serif; font-size: 10.5pt; line-height: 1.45; color: #2c2c2c; }}
+  section {{ break-before: page; orphans: 2; widows: 2; }}
+  section:first-child {{ break-before: auto; }}
+  .front {{ page: front; }}
+  h2 {{ font-size: 13pt; text-align: center; margin: 0 0 1.5em; }}
+  .title-page {{ text-align: center; padding-top: 45mm; }}
+  .title-page h1 {{ font-size: 22pt; margin: 0 0 0.3em; }}
+  .title-page .subtitle {{ font-style: italic; color: #6b6b6b; margin-bottom: 2.5em; }}
+  .title-page .author {{ font-size: 12pt; margin-bottom: 4em; }}
+  .title-page .year {{ color: #6b6b6b; font-size: 9.5pt; }}
+  .foreword-text p {{ margin: 0 0 1em; }}
+  .sign-off {{ font-style: italic; color: #4a5a3a; }}
+  .contents-list p {{ margin: 0.7em 0 0.7em 1em; }}
+  /* Word formatting, as on the website */
+  .chapter-heading {{ font-size: 1.35em; font-weight: 700; margin: 0 0 0.4em; }}
+  .doc-p {{ margin: 0 0 0.67em; }}
+  .doc-p.tight {{ margin-bottom: 0.42em; }}
+  .doc-l {{ display: block; }}
+  .doc-l, .doc-p.tight {{ padding-left: 1.25em; text-indent: -1.25em; }}
+  .doc-blank {{ height: 1.45em; }}
+  .doc-small {{ font-size: 0.83em; }}
+  /* Keep a chapter's closing date with its last lines rather than alone on a page */
+  .doc-end {{ break-inside: avoid; break-before: avoid; }}
+</style></head><body>
+"""
+
+
+def print_blocks(blocks):
+    """Group the trailing blank lines and closing date so they print together."""
+    end = len(blocks) - 1
+    while end > 0 and "doc-blank" in blocks[end - 1]:
+        end -= 1
+    return "\n".join(blocks[:end]) + '\n<div class="doc-end">' + "\n".join(blocks[end:]) + "</div>"
+
+
+print_html += "\n".join(f'<section class="front">{f}</section>' for f in front) + "\n" + "\n".join(
+    f'<section class="doc"><h2 class="chapter-heading">{heading}</h2>\n' + print_blocks(blocks) + "</section>"
+    for _, _, heading, blocks in CHAPTERS) + "\n</body></html>\n"
+
+browsers = [shutil.which("chrome"), shutil.which("msedge"),
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
+browser = next((b for b in browsers if b and os.path.exists(b)), None)
+if not browser:
+    print("PDF skipped: no Chrome or Edge found")
+else:
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "book.html"
+        src.write_text(print_html, encoding="utf-8")
+        out = (code / "awritersblock_book.pdf").resolve()
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--user-data-dir={Path(tmp) / 'profile'}", "--virtual-time-budget=15000",
+                        f"--print-to-pdf={out}", src.as_uri()],
+                       check=True, timeout=120, capture_output=True)
+    print("pdf", out.name, out.stat().st_size, "bytes")
